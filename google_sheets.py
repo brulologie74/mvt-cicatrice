@@ -20,10 +20,18 @@ def load_sheet(name_sheet):
     sheet = client.open( name_sheet ).sheet1
     return sheet
     
-def load_df( spreadsheet_name):
-    sheet = load_sheet( spreadsheet_name )
-    records = sheet.get_all_records()
-    return pd.DataFrame(  records  )
+def load_df(spreadsheet_name):
+    sheet = load_sheet(spreadsheet_name)
+    values = sheet.get_all_values(value_render_option="UNFORMATTED_VALUE",
+                                  date_time_render_option="FORMATTED_STRING")
+    header, rows = values[0], values[1:]
+    rows = [r + [""] * (len(header) - len(r)) for r in rows]   # lignes complètes
+    return pd.DataFrame(rows, columns=header)    
+    
+#def load_df( spreadsheet_name):
+#    sheet = load_sheet( spreadsheet_name )
+#    records = sheet.get_all_records()
+#    return pd.DataFrame(  records  )
 
 #def load_df(sheet):
 #    data = sheet.get_all_records()
