@@ -148,10 +148,10 @@ with tab1:
    if repos_file:
        st.header("Repos")
        repos = process_image(  repos_file,  "Repos" , 10 )   
-   if tension_x_file:
+   if tension_ecc_file:
        st.header("Tension ECC")
        t_ecc = process_image(tension_ecc_file, "Tension ECC", 10)   
-   if tension_y_file:
+   if tension_eml_file:
        st.header("Tension EML")
        t_eml = process_image( tension_eml_file, "Tension EML", 10 )
        
