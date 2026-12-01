@@ -11,7 +11,7 @@ def build_rgb_population_graph(df_color):
     df["g_pct"] = ( df["g"] / total ) * 100
     df["b_pct"] = ( df["b"] / total ) * 100
     
-    ordre = { "J0":0, "J09":1, "J18":2 }
+    ordre = { "J0":0, "J9":1, "J18":2 }
     
     df["sort_jour"] = ( df["jour"].map(ordre))
     df = df.sort_values( ["patient_id","sort_jour" ] )
