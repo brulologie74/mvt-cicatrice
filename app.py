@@ -136,24 +136,24 @@ with tab1:
    # ======================================================
    st.header("📷 Acquisition")   
    repos_file = st.file_uploader( "Photo Repos", type=["jpg", "jpeg", "png"], key="repos" )   
-   tension_x_file = st.file_uploader( "Photo Tension ECC", type=["jpg", "jpeg", "png"], key="tx")   
-   tension_y_file = st.file_uploader( "Photo Tension EML", type=["jpg", "jpeg", "png"], key="ty" )
+   tension_ecc_file = st.file_uploader( "Photo Tension ECC", type=["jpg", "jpeg", "png"], key="t_ecc")   
+   tension_eml_file = st.file_uploader( "Photo Tension EML", type=["jpg", "jpeg", "png"], key="t_eml" )
    
    # ======================================================
    # ANALYSES
    # ======================================================
    repos = None
-   tx = None
-   ty = None   
+   t_ecc = None
+   t_eml = None   
    if repos_file:
        st.header("Repos")
        repos = process_image(  repos_file,  "Repos" , 10 )   
    if tension_x_file:
        st.header("Tension ECC")
-       tx = process_image(tension_x_file, "Tension ECC", 10)   
+       t_ecc = process_image(tension_ecc_file, "Tension ECC", 10)   
    if tension_y_file:
        st.header("Tension EML")
-       ty = process_image( tension_y_file, "Tension EML", 10 )
+       t_eml = process_image( tension_eml_file, "Tension EML", 10 )
        
    # ======================================================
    # Formules utilisées
@@ -166,34 +166,34 @@ with tab1:
    # RESULTATS
    # ======================================================
    
-   if repos and tx:   
-       width_var_x  = compute_variation( repos[0], tx[0] )   
-       height_var_x = compute_variation( repos[1], tx[1] )   
+   if repos and t_ecc:   
+       width_var_ecc  = compute_variation( repos[0], t_ecc[0] )   
+       height_var_ecc = compute_variation( repos[1], t_ecc[1] )   
        st.header( "📊 Déformation Tension ECC"  )   
        c1, c2 = st.columns(2)   
        with c1:   
-           st.metric( "Variation largeur ECC", f"{width_var_x:.1f}%" )   
+           st.metric( "Variation largeur ECC", f"{width_var_ecc:.1f}%" )   
        with c2:   
-           st.metric( "Variation hauteur ECC", f"{height_var_x:.1f}%" )
+           st.metric( "Variation hauteur ECC", f"{height_var_ecc:.1f}%" )
    # ------------------------------------------
    
-   if repos and ty:   
-       width_var_y  = compute_variation( repos[0], ty[0] )   
-       height_var_y = compute_variation( repos[1], ty[1] )  
+   if repos and t_eml:   
+       width_var_eml  = compute_variation( repos[0], t_eml[0] )   
+       height_var_eml = compute_variation( repos[1], t_eml[1] )  
        st.header( "📊 Déformation Tension EML" )
        c1, c2 = st.columns(2)   
        with c1:   
-           st.metric( "Variation largeur EML", f"{width_var_y:.1f}%" )   
+           st.metric( "Variation largeur EML", f"{width_var_eml:.1f}%" )   
        with c2:   
-           st.metric( "Variation hauteur EML", f"{height_var_y:.1f}%" )
+           st.metric( "Variation hauteur EML", f"{height_var_eml:.1f}%" )
    
    # ======================================================
    # MESSAGE SI RIEN CHARGÉ
    # ======================================================
    if (
        repos_file is None
-       and tension_x_file is None
-       and tension_y_file is None
+       and tension_ecc_file is None
+       and tension_eml_file is None
    ):   
        st.info(
            "Importer les photos Repos, Tension ECC et/ou "
@@ -202,17 +202,17 @@ with tab1:
    # ======================================================    
    # SAUVEGARDE    
    # ======================================================
-   if repos and tx and ty:
+   if repos and t_ecc and t_eml:
        if st.button(  "💾 Sauvegarder la séance"  ):   
            save_measurements(
                patient_id,
                jour,
                repos,
-               tx,
-               ty,
+               t_ecc,
+               t_eml,
                repos_file.name,
-               tension_x_file.name,
-               tension_y_file.name
+               tension_ecc_file.name,
+               tension_eml_file.name
            )   
            st.success( f"Séance {jour} enregistrée pour {patient_id}" )
           
@@ -278,10 +278,10 @@ with tab3:
     except Exception as e:
         st.error( f"Erreur Google Sheets : {e}" )
     #if os.path.exists("historique.csv"):   df = pd.read_csv( "historique.csv" )
-    mesures = { "Δ Largeur X": "variation_width_x",
-                "Δ Hauteur X": "variation_height_x",
-                "Δ Largeur Y": "variation_width_y",
-                "Δ Hauteur Y": "variation_height_y",
+    mesures = { "Δ Largeur ": "variation_width_ECC",
+                "Δ Hauteur X": "variation_height_ECC",
+                "Δ Largeur Y": "variation_width_EML",
+                "Δ Hauteur Y": "variation_height_EML",
                 "Δ Moyenne": "variation_m"
               }    
     selection = st.selectbox( "Indicateur", list(mesures.keys()))
