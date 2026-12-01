@@ -278,10 +278,10 @@ with tab3:
     except Exception as e:
         st.error( f"Erreur Google Sheets : {e}" )
     #if os.path.exists("historique.csv"):   df = pd.read_csv( "historique.csv" )
-    mesures = { "Δ Largeur ": "variation_width_ECC",
-                "Δ Hauteur X": "variation_height_ECC",
-                "Δ Largeur Y": "variation_width_EML",
-                "Δ Hauteur Y": "variation_height_EML",
+    mesures = { "Δ Largeur ECC": "variation_width_x",
+                "Δ Hauteur ECC": "variation_height_x",
+                "Δ Largeur EML": "variation_width_y",
+                "Δ Hauteur EML": "variation_height_y",
                 "Δ Moyenne": "variation_m"
               }    
     selection = st.selectbox( "Indicateur", list(mesures.keys()))
