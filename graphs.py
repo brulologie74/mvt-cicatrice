@@ -6,7 +6,8 @@ from config import *
 ORDRE_JOURS = ("J0", "J9", "J18")          # ordre chronologique de référence
 REF = {"r": 40.0, "g": 32.5, "b": 27.5}    # références caucasiennes (%)
 
-def build_rgb_population_graph(df_color, jours=ORDRE_JOURS, y_range=(20, 50)):
+def build_rgb_population_graph(df_color, jours=ORDRE_JOURS, y_range=(20, 50),
+                               label_angle=90, label_y=-0.09):
     """
     Graphique de colorimétrie (% R/V/B) par patient et par jour.
 
@@ -14,6 +15,10 @@ def build_rgb_population_graph(df_color, jours=ORDRE_JOURS, y_range=(20, 50)):
               L'ordre d'affichage est toujours chronologique, quel que soit
               l'ordre des lignes du DataFrame.
     y_range : axe Y fixe, pour que les graphiques J0+J9 et J0+J9+J18 restent comparables.
+    label_angle : orientation du patient_id sous l'axe (90 = vertical, lu de haut en bas ;
+                  -90 = vertical, lu de bas en haut ; 0 = horizontal).
+    label_y : position verticale du patient_id (en fraction de la zone du graphique,
+              plus négatif = plus bas).
     """
     df = df_color.copy()
 
@@ -61,10 +66,11 @@ def build_rgb_population_graph(df_color, jours=ORDRE_JOURS, y_range=(20, 50)):
     for c, couleur, txt in (("r", "red", "R"), ("g", "green", "G"), ("b", "blue", "B")):
         fig.add_hline(y=REF[c], line_color=couleur, opacity=0.2, line_width=10, annotation_text=txt)
 
-    # nom du patient centré sous ses jours
+    # patient_id complet, centré sous ses jours, orienté à la verticale
     for patient, gk in groups:
-        fig.add_annotation(x=gk[len(gk) // 2], y=-0.02, xref="x", yref="paper", yanchor="top",
-                           text=patient.replace("Cicatrice_", "").replace("_", " "), showarrow=False)
+        fig.add_annotation(x=gk[len(gk) // 2], y=label_y, xref="x", yref="paper",
+                           xanchor="center", yanchor="top", text=patient,
+                           textangle=label_angle, showarrow=False)
 
     fig.update_layout(
         title=f"Colorimétrie ({' · '.join(jours)})", height=500,
@@ -72,7 +78,7 @@ def build_rgb_population_graph(df_color, jours=ORDRE_JOURS, y_range=(20, 50)):
         xaxis=dict(type="category", categoryorder="array", categoryarray=keys,
                    tickmode="array", tickvals=keys, ticktext=ticktext),
         legend=dict(orientation="h", y=1.02, yanchor="bottom"),
-        margin=dict(b=90),
+        margin=dict(b=200),
     )
     return fig
         
