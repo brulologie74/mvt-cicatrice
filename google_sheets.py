@@ -26,7 +26,7 @@ def load_df(spreadsheet_name):
                                   date_time_render_option="FORMATTED_STRING")
     header, rows = values[0], values[1:]
     rows = [r + [""] * (len(header) - len(r)) for r in rows]   # lignes complètes
-    return auto_numeriques(pd.DataFrame(rows, columns=header))   
+    return pd.DataFrame(rows, columns=header) 
     
 #def load_df( spreadsheet_name):
 #    sheet = load_sheet( spreadsheet_name )
