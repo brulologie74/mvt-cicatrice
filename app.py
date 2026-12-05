@@ -229,7 +229,7 @@ with tab2:
     
     if couleur_file:
         st.header("Couleur")
-        couleur = process_image(  couleur_file,  "Couleur" , 50) 
+        couleur = process_image(  couleur_file,  "Couleur" , 500) 
         image = Image.open( couleur_file ).convert("RGB")
         img_np = np.array(image)
         points_detectes, mask = detect_markers( img_np )
