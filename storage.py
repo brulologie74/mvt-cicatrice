@@ -79,6 +79,9 @@ def save_color_measurement(
         "r": r,
         "g": g,
         "b": b,
+        "r_pct": r/(r+g+b)*100,
+        "g_pct": g/(r+g+b)*100,
+        "b_pct": b/(r+g+b)*100,
         "date_mesure": datetime.now().strftime( "%Y-%m-%d %H:%M:%S" ),
         "photo_repos": photo_repos
     }
@@ -89,5 +92,8 @@ def save_color_measurement(
         r,
         g,
         b,
+        r_pct,
+        g_pct,
+        b_pct,
         datetime.now().strftime(  "%Y-%m-%d %H:%M:%S" ),
         photo_repos] )
