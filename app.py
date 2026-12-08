@@ -245,7 +245,6 @@ with tab2:
         with col3:
             st.metric("🔵 Bleu", f"{b:.1f}")
         
-        
     if st.button( "💾 Sauvegarder couleur"):
       save_color_measurement( patient_id, jour, r, g, b, couleur_file.name  )
       st.image(  output_file,  caption="Couleur moyenne")

@@ -64,8 +64,7 @@ def save_measurements(
         variation_height_y,
         variation_m   ] )    
        
- 
-def save_color_measurement( 
+def save_color_measurement(
     patient_id,
     day,
     r,
@@ -73,27 +72,28 @@ def save_color_measurement(
     b,
     photo_repos
 ):
-    row = {
-        "patient_id": patient_id,
-        "jour": day,
-        "r": r,
-        "g": g,
-        "b": b,
-        "r_pct": r/(r+g+b)*100,
-        "g_pct": g/(r+g+b)*100,
-        "b_pct": b/(r+g+b)*100,
-        "date_mesure": datetime.now().strftime( "%Y-%m-%d %H:%M:%S" ),
-        "photo_repos": photo_repos
-    }
+
+    total = r + g + b
+
+    r_pct = r / total * 100
+    g_pct = g / total * 100
+    b_pct = b / total * 100
+
+    append_row(
+        "Historique_Couleur",
+        [
+            patient_id,
+            day,
+            float(r),
+            float(g),
+            float(b),
+            float(r_pct),
+            float(g_pct),
+            float(b_pct),
+            datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            photo_repos
+        ]
+    )
+
+        
     
-    append_row( "Historique_Couleur",
-        [patient_id,
-        day,
-        r,
-        g,
-        b,
-        r_pct,
-        g_pct,
-        b_pct,
-        datetime.now().strftime(  "%Y-%m-%d %H:%M:%S" ),
-        photo_repos] )

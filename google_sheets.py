@@ -27,16 +27,7 @@ def load_df(spreadsheet_name):
     header, rows = values[0], values[1:]
     rows = [r + [""] * (len(header) - len(r)) for r in rows]   # lignes complètes
     return pd.DataFrame(rows, columns=header) 
-    
-#def load_df( spreadsheet_name):
-#    sheet = load_sheet( spreadsheet_name )
-#    records = sheet.get_all_records()
-#    return pd.DataFrame(  records  )
-
-#def load_df(sheet):
-#    data = sheet.get_all_records()
-#    return pd.DataFrame(data)    
-    
+ 
 def append_row( sheet_name, row):
     sheet = load_sheet(sheet_name)
     sheet.append_row( row ) 
