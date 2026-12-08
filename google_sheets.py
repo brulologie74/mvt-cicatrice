@@ -29,8 +29,25 @@ def load_df(spreadsheet_name):
     return pd.DataFrame(rows, columns=header) 
  
 def append_row( sheet_name, row):
-    sheet = load_sheet(sheet_name)
-    sheet.append_row( row ) 
+#    sheet = load_sheet(sheet_name)
+#    sheet.append_row( row ) 
+    try:
+        sheet = load_sheet(sheet_name)
+
+        print("Ajout dans :", sheet_name)
+        print("Ligne :", row)
+
+        sheet.append_row(row)
+
+        print("Ajout OK")
+
+        # Vérification immédiate
+        last_row = sheet.row_values(sheet.row_count)
+        print("Dernière ligne :", last_row)
+
+    except Exception as e:
+        print("ERREUR :", e)    
+    
     
 def delete_row( sheet_name, row_number):
     sheet = load_sheet(sheet_name)
