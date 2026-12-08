@@ -94,7 +94,7 @@ def save_color_measurement(
             photo_repos
         ]
     )
-    st.write("Valeurs envoyées :", [ patient_id, day, r, g, b ])
+    print ("Valeurs envoyées :", [ patient_id, day, r, g, b ])
 
         
     
