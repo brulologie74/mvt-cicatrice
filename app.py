@@ -223,7 +223,7 @@ with tab1:
 #**********************************************************************************  
  
 with tab2:
-    from storage_color import save_color_measurement
+    from storage import save_color_measurement
     st.header( "Analyse colorimétrique"  )
     couleur_file = st.file_uploader( "Photo Couleur", type=["jpg","jpeg","png"], key="couleur" )  
     
@@ -248,13 +248,17 @@ with tab2:
     if st.button( "💾 Sauvegarder couleur"):
       save_color_measurement( patient_id, jour, r, g, b, couleur_file.name  )
       st.image(  output_file,  caption="Couleur moyenne")
-      st.success(  "Mesure couleur enregistrée." )       
-      st.subheader( "Historique couleur")
-      if patient_id:
-        if os.path.exists( "historique_couleur.csv"  ):
-          df_color = pd.read_csv( "historique_couleur.csv" )
-          patient_color = df_color[ df_color["patient_id"] == patient_id ]
-          st.dataframe( patient_color, width='stretch' )
+      
+      sheet = load_sheet("Historique_Couleur")
+      st.write("Dernière ligne Google Sheet :",  sheet.get_all_values()[-1])
+      
+#      st.success(  "Mesure couleur enregistrée." )       
+#      st.subheader( "Historique couleur")
+#      if patient_id:
+#        if os.path.exists( "historique_couleur.csv"  ):
+#          df_color = pd.read_csv( "historique_couleur.csv" )
+#          patient_color = df_color[ df_color["patient_id"] == patient_id ]
+#          st.dataframe( patient_color, width='stretch' )
           
 #**********************************************************************************          
 #**********************************************************************************
